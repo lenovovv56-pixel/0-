@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الأصيل للباصات والسرافيس | تجارة وتأجير</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                        },
+                        navy: {
+                            800: '#0f172a',
+                            900: '#020617',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .dark-glass {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Top Bar -->
+    <div class="bg-slate-900 text-slate-300 text-xs sm:text-sm py-2 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <a href="tel:0982657714" class="hover:text-amber-400 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-amber-400"></i>
+                    <span dir="ltr">0982657714</span>
+                </a>
+                <a href="https://wa.me/963982657714" target="_blank" class="hover:text-emerald-400 transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                    <span>تواصل واتساب</span>
+                </a>
+                <span class="hidden md:inline text-slate-600">|</span>
+                <span class="hidden md:inline text-slate-400 flex items-center gap-1">
+                    <i class="fa-regular fa-envelope text-amber-400"></i>
+                    Lenovovv56@gmail.com
+                </span>
+            </div>
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <span class="bg-slate-800 text-amber-400 px-2.5 py-0.5 rounded-full text-xs font-semibold flex items-center gap-1 border border-amber-500/20">
+                    <i class="fa-solid fa-coins"></i>
+                    سعر الصرف: <span id="headerExchangeRate">13,500</span> ل.س/$
+                </span>
+                <button onclick="openAdminModal()" class="text-xs bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 px-2.5 py-1 rounded-md transition flex items-center gap-1.5 border border-amber-500/30">
+                    <i class="fa-solid fa-user-shield"></i>
+                    لوحة المدير
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-30 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo & Title -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="filterCategory('all')">
+            <img src="logo.jpg" alt="شركة الأصيل VIP" class="w-12 h-12 rounded-xl object-cover shadow-md border border-amber-400">
+            <div>
+                <h1 class="font-extrabold text-xl text-slate-900 tracking-tight flex items-center gap-2">
+                    شركة الأصيل
+                    <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-semibold border border-amber-300">للباصات والسرافيس</span>
+                </h1>
+                <p class="text-xs text-slate-500">بيع، شراء وتأجير أسطول حافلات السفر والسرافيس والبولمان</p>
+            </div>
+        </div>
+
+            <!-- Header Actions & Cart Trigger -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCartDrawer()" class="relative bg-slate-900 text-white hover:bg-slate-800 px-4 py-2.5 rounded-xl font-medium shadow-md transition flex items-center gap-2">
+                    <i class="fa-solid fa-cart-shopping text-amber-400"></i>
+                    <span class="hidden sm:inline">سلة الطلبات</span>
+                    <span id="cartCountBadge" class="bg-amber-500 text-slate-950 font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white py-10 px-4 relative overflow-hidden border-b border-slate-700">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#facc15_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="max-w-2xl text-center md:text-right">
+                <div class="inline-flex items-center gap-2 bg-amber-500/10 text-amber-400 px-3 py-1 rounded-full text-xs font-bold border border-amber-500/30 mb-3">
+                    <i class="fa-solid fa-star"></i> أسطول حديث ومتكامل لجميع أنواع النقل والرحلات
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight mb-3">
+                    أفضل حلول النقل: <span class="text-amber-400">سرافيس، بولمانات وباصات سفر VIP</span>
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                    نوفر خدمات البيع والشراء بالإضافة للتأجير (ساعي، يومي، أسبوعي، شهري، وسنوي) بأعلى معايير الأمان وسبل الراحة وبأسعار منافسة جداً.
+                </p>
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                    <a href="#vehicles" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-5 py-2.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-grip"></i> تصفح المركبات
+                    </a>
+                    <a href="https://wa.me/963982657714" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> حجز مباشر بالواتساب
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Rate Calculator / Info Card -->
+            <div class="dark-glass p-5 rounded-2xl w-full md:w-80 shadow-2xl border border-slate-700 text-slate-200">
+                <h3 class="font-bold text-amber-400 border-b border-slate-700 pb-2 mb-3 text-sm flex items-center justify-between">
+                    <span><i class="fa-solid fa-tags ml-1"></i> جدول الإيجار القياسي</span>
+                    <span class="text-xs text-slate-400">($ USD)</span>
+                </h3>
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between items-center py-1 border-b border-slate-800">
+                        <span class="text-slate-300 font-semibold">سرافيس (Minibuses)</span>
+                        <span class="text-amber-300 font-bold">$50/يومي • $200/أسبوعي</span>
+                    </div>
+                    <div class="flex justify-between items-center py-1 border-b border-slate-800">
+                        <span class="text-slate-300 font-semibold">بولمانات (Pullman)</span>
+                        <span class="text-amber-300 font-bold">$70/يومي • $220/أسبوعي</span>
+                    </div>
+                    <div class="flex justify-between items-center py-1">
+                        <span class="text-slate-300 font-semibold">باصات سفر (Tour VIP)</span>
+                        <span class="text-amber-300 font-bold">$90/يومي • $240/أسبوعي</span>
+                    </div>
+                </div>
+                <div class="mt-3 pt-2 border-t border-slate-700 text-[11px] text-slate-400 flex items-center justify-between">
+                    <span>إمكانية العرض بالدولار وبالسوري</span>
+                    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="vehicles" class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-8">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-bus text-amber-500"></i> معرض الحافلات والمركبات
+                </h2>
+                <p class="text-slate-500 text-sm">اختر نوع الحافلة وقم بالشراء أو التأجير فوراً مع إرسال الطلب عبر الواتساب</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                <!-- Category Tabs -->
+                <div class="bg-slate-200 p-1 rounded-xl flex flex-wrap gap-1 w-full sm:w-auto">
+                    <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-sm transition">الكل</button>
+                    <button onclick="filterCategory('sarafis')" id="btn-cat-sarafis" class="cat-btn px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">السرافيس</button>
+                    <button onclick="filterCategory('pullman')" id="btn-cat-pullman" class="cat-btn px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">البولمانات</button>
+                    <button onclick="filterCategory('travel')" id="btn-cat-travel" class="cat-btn px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">باصات السفر والسياحة</button>
+                </div>
+
+                <!-- Mode Filter: Buy / Rent -->
+                <select id="modeFilter" onchange="applyFilters()" class="bg-white border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-amber-500">
+                    <option value="all">كل الأوضاع (شراء وإيجار)</option>
+                    <option value="buy">شراء فقط</option>
+                    <option value="rent">تأجير فقط</option>
+                </select>
+
+                <!-- Search Input -->
+                <div class="relative flex-1 sm:w-48">
+                    <input type="text" id="searchInput" onkeyup="applyFilters()" placeholder="بحث عن اسم أو سعة..." class="w-full bg-white border border-slate-300 rounded-xl pr-8 pl-3 py-1.5 text-xs focus:ring-2 focus:ring-amber-500 outline-none">
+                    <i class="fa-solid fa-magnifying-glass absolute right-2.5 top-2.5 text-slate-400 text-xs"></i>
+                </div>
+            </div>
+        </div>
+
+        <div id="vehicleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamic Vehicles Rendered Here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+            <i class="fa-solid fa-bus text-4xl text-slate-300 mb-3"></i>
+            <p class="text-slate-600 font-semibold text-base">لا يوجد نتائج تطابق خيارات البحث</p>
+            <button onclick="resetFilters()" class="mt-3 text-xs bg-slate-900 text-amber-400 px-4 py-2 rounded-xl font-bold">إعادة ضبط الفلاتر</button>
+        </div>
+    </main>
+
+    <div id="cartDrawer" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden transition-opacity">
+        <div class="fixed inset-y-0 left-0 max-w-md w-full bg-white shadow-2xl flex flex-col justify-between z-50 transform transition-transform">
+            <!-- Drawer Header -->
+            <div class="p-4 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-cart-flatbed text-amber-400 text-xl"></i>
+                    <h3 class="font-bold text-lg">سلة طلبيات المركبات</h3>
+                </div>
+                <button onclick="toggleCartDrawer()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Drawer Body: Cart Items -->
+            <div id="cartItemsContainer" class="p-4 overflow-y-auto flex-1 space-y-4">
+                <!-- Cart Items dynamically populated -->
+            </div>
+
+            <!-- Drawer Footer: Total & WhatsApp Submission -->
+            <div class="p-4 bg-slate-50 border-t border-slate-200 space-y-3">
+                <!-- Currency Toggle inside Cart -->
+                <div class="flex items-center justify-between text-xs bg-amber-50 p-2 rounded-lg border border-amber-200 text-amber-900">
+                    <span class="font-bold">خيارات أداء السعر:</span>
+                    <span id="currencyNotice">سعر الصرف: 1$ = <span id="cartRateDisplay">13,500</span> ل.س</span>
+                </div>
+
+                <div class="space-y-1 text-sm border-b pb-2">
+                    <div class="flex justify-between items-center font-semibold text-slate-700">
+                        <span>إجمالي التكلفة (بالدولار):</span>
+                        <span id="cartTotalUSD" class="text-slate-900 font-bold text-base">$0</span>
+                    </div>
+                    <div class="flex justify-between items-center font-bold text-amber-700">
+                        <span>إجمالي التكلفة (بالسوري):</span>
+                        <span id="cartTotalSYP" class="text-base">0 ل.س</span>
+                    </div>
+                </div>
+
+                <!-- Customer Details Form for WhatsApp Checkout -->
+                <div class="space-y-2 pt-1">
+                    <label class="block text-xs font-bold text-slate-700">بيانات مقدم الطلب (لإرفاقها بالرسالة):</label>
+                    <input type="text" id="custName" placeholder="الاسم الكامل" class="w-full text-xs p-2.5 border rounded-lg focus:ring-2 focus:ring-amber-500 outline-none">
+                    <input type="tel" id="custPhone" placeholder="رقم الهاتف للتواصل" class="w-full text-xs p-2.5 border rounded-lg focus:ring-2 focus:ring-amber-500 outline-none">
+                    <textarea id="custNotes" placeholder="ملاحظات إضافية (مكان التجميع/موعد السفر...)" rows="2" class="w-full text-xs p-2 border rounded-lg focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
+                </div>
+
+                <button onclick="submitOrderToWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>تأكيد الطلب وإرسال عبر الواتساب</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="vehicleModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div id="modalContent">
+                <!-- Dynamically populated detail modal -->
+            </div>
+        </div>
+    </div>
+
+    <div id="adminModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 text-slate-100 rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-800">
+            <!-- Admin Header -->
+            <div class="p-5 border-b border-slate-800 flex justify-between items-center bg-slate-950">
+                <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-white">لوحة إشراف المدير العام</h3>
+                        <p class="text-xs text-slate-400">شركة الأصيل للباصات والسرافيس</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Login Screen View -->
+            <div id="adminLoginSection" class="p-6 md:p-8 max-w-md mx-auto my-6 bg-slate-800/50 rounded-2xl border border-slate-700">
+                <h4 class="text-center font-bold text-xl text-amber-400 mb-2">تسجيل دخول الإدارة</h4>
+                <p class="text-center text-xs text-slate-400 mb-6">يرجى كتابة اسم المستخدم وكلمة المرور المعتمدة</p>
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">اسم المستخدم / رقم الهاتف</label>
+                        <div class="relative">
+                            <input type="text" id="adminUser" required placeholder="0982657714" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:border-amber-500 outline-none">
+                            <i class="fa-solid fa-user absolute left-3 top-3 text-slate-500 text-xs"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">كلمة المرور</label>
+                        <div class="relative">
+                            <input type="password" id="adminPass" required placeholder="admin123" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:border-amber-500 outline-none">
+                            <i class="fa-solid fa-lock absolute left-3 top-3 text-slate-500 text-xs"></i>
+                        </div>
+                    </div>
+                    <div id="loginError" class="hidden text-rose-400 text-xs font-semibold bg-rose-950/50 p-2.5 rounded-lg border border-rose-800/50 text-center">
+                        اسم المستخدم أو كلمة المرور غير صحيحة!
+                    </div>
+                    <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2.5 rounded-xl shadow-md transition">
+                        تسجيل الدخول
+                    </button>
+                </form>
+            </div>
+
+            <!-- Logged-in Admin Dashboard View -->
+            <div id="adminDashboardSection" class="hidden p-6 space-y-6">
+                <!-- Admin Quick Stats -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
+                        <span class="text-xs text-slate-400 font-semibold block mb-1">إجمالي المركبات بالأسطول</span>
+                        <span id="statTotalVehicles" class="text-2xl font-bold text-amber-400">0</span>
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
+                        <span class="text-xs text-slate-400 font-semibold block mb-1">رقم الواتساب المتصل</span>
+                        <span class="text-base font-bold text-emerald-400 font-mono">0982657714</span>
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
+                        <span class="text-xs text-slate-400 font-semibold block mb-1">البريد الإلكتروني المعتمد</span>
+                        <span class="text-xs font-bold text-blue-300 block truncate">Lenovovv56@gmail.com</span>
+                    </div>
+                </div>
+
+                <!-- Currency Rate Configurator -->
+                <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                            <i class="fa-solid fa-money-bill-transfer text-amber-400"></i> تعديل سعر صرف الدولار مقابل الليرة السورية
+                        </h4>
+                        <p class="text-xs text-slate-400">سيتم تحديث كافة أسعار المعرض بالليرة السورية تلقائياً بناءً على هذا الرقم</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="exchangeRateInput" class="w-32 bg-slate-900 border border-slate-700 text-amber-400 font-bold px-3 py-1.5 rounded-lg text-sm outline-none text-center">
+                        <button onclick="updateExchangeRate()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-1.5 rounded-lg text-xs transition">حفظ التغيير</button>
+                    </div>
+                </div>
+
+                <!-- Add New Vehicle Form -->
+                <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700 space-y-4">
+                    <h4 class="font-bold text-amber-400 text-sm flex items-center gap-2 border-b border-slate-700 pb-2">
+                        <i class="fa-solid fa-plus-circle"></i> إضافة حافلة / سرفيس جديد للأسطول
+                    </h4>
+                    <form onsubmit="handleAddNewVehicle(event)" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-300 mb-1">اسم المركبة / الموديل</label>
+                            <input type="text" id="newVehName" required placeholder="مثال: بولمان مرسيدس ترافيجو" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-300 mb-1">الفئة / التصنيف</label>
+                            <select id="newVehCategory" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                <option value="sarafis">سرافيس (Minibuses)</option>
+                                <option value="pullman">بولمانات (Pullman)</option>
+                                <option value="travel">باصات سفر وسياحة (VIP Tour)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-300 mb-1">عدد الركاب (السعة)</label>
+                            <input type="number" id="newVehCapacity" required placeholder="مثال: 32 راكب" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-300 mb-1">سعر الشراء الكلي ($ USD)</label>
+                            <input type="number" id="newVehPriceBuy" required placeholder="10000" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-300 mb-1">الكمية المتوفرة بالمعرض</label>
+                            <input type="number" id="newVehStock" required value="5" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-300 mb-1">رابط الصورة (اختياري)</label>
+                            <input type="text" id="newVehImg" placeholder="اتركه فارغاً للصورة التلقائية" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                        </div>
+                        <div class="sm:col-span-2 md:col-span-3 pt-2">
+                            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2 rounded-xl text-xs transition flex items-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i> إدراج المركبة في المعرض
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Admin Vehicles List -->
+                <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700 space-y-3">
+                    <h4 class="font-bold text-white text-sm flex items-center justify-between">
+                        <span><i class="fa-solid fa-list-check text-amber-400 ml-1"></i> إدارة مركبات الأسطول المتاحة</span>
+                        <span class="text-xs text-slate-400 font-normal">يمكنك الحذف وتعديل البيانات</span>
+                    </h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-xs text-slate-300">
+                            <thead class="bg-slate-900 text-slate-400 border-b border-slate-700">
+                                <tr>
+                                    <th class="p-2.5">المركبة</th>
+                                    <th class="p-2.5">الفئة</th>
+                                    <th class="p-2.5">الركاب</th>
+                                    <th class="p-2.5">سعر الشراء</th>
+                                    <th class="p-2.5">الإيجار اليومي</th>
+                                    <th class="p-2.5">المخزون</th>
+                                    <th class="p-2.5 text-center">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTableBody" class="divide-y divide-slate-800">
+                                <!-- Dynamic Admin Table Rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Admin Footer Actions -->
+                <div class="flex justify-between items-center pt-2">
+                    <button onclick="logoutAdmin()" class="bg-rose-600/20 text-rose-400 hover:bg-rose-600/30 border border-rose-600/40 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج من اللوحة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-12 text-xs">
+        <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Company Info -->
+            <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-bus"></i>
+                    </div>
+                    <span class="font-extrabold text-base text-white">شركة الأصيل للنقل والتأجير</span>
+                </div>
+                <p class="leading-relaxed text-slate-400">
+                    الشركة الرائدة في مجال بيع، شراء وتأجير كافة أنواع السرافيس والبولمانات وباصات السفر والسياحة VIP بأرقى الخدمات.
+                </p>
+                <div class="flex items-center gap-3 text-amber-400">
+                    <a href="https://wa.me/963982657714" target="_blank" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                    </a>
+                    <a href="tel:0982657714" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 flex items-center justify-center transition">
+                        <i class="fa-solid fa-phone text-sm"></i>
+                    </a>
+                    <a href="mailto:Lenovovv56@gmail.com" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition">
+                        <i class="fa-regular fa-envelope text-sm"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div>
+                <h4 class="font-bold text-white text-sm mb-3 border-b border-slate-800 pb-1">أقسام الأسطول والمعرض</h4>
+                <ul class="space-y-2">
+                    <li><a href="#vehicles" onclick="filterCategory('sarafis')" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-angle-left text-[10px] text-amber-500"></i> سرافيس ونقل سريع (14 - 32 راكب)</a></li>
+                    <li><a href="#vehicles" onclick="filterCategory('pullman')" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-angle-left text-[10px] text-amber-500"></i> بولمانات السفر الطويل (45 - 50 راكب)</a></li>
+                    <li><a href="#vehicles" onclick="filterCategory('travel')" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-angle-left text-[10px] text-amber-500"></i> باصات السياحة والسفر VIP الممتازة</a></li>
+                    <li><a href="javascript:void(0)" onclick="openAdminModal()" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-lock text-[10px] text-amber-500"></i> تسجيل دخول لوحة الإدارة</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Direct Info -->
+            <div class="space-y-3 bg-slate-800/40 p-4 rounded-xl border border-slate-800">
+                <h4 class="font-bold text-white text-sm border-b border-slate-800 pb-1">معلومات التواصل المباشر</h4>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-amber-400 w-4"></i>
+                        <span>الهاتف / الواتساب: <strong class="text-white font-mono" dir="ltr">0982657714</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-amber-400 w-4"></i>
+                        <span>البريد الإلكتروني: <strong class="text-white font-mono">Lenovovv56@gmail.com</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-clock text-amber-400 w-4"></i>
+                        <span>أوقات العمل: 24 ساعة / 7 أيام بالأسبوع</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="bg-slate-950 py-4 px-4 text-center text-[11px] text-slate-500 border-t border-slate-800/60">
+            جميع الحقوق محفوظة © 2026 - شركة الأصيل للباصات والسرافيس | للتواصل: 0982657714 - Lenovovv56@gmail.com
+        </div>
+    </footer>
+
+    <script>
+        // Main Application State
+        let exchangeRateUSD = 13500; // Default 1 USD to SYP rate
+        let activeCategory = 'all';
+        let isAdminLoggedIn = false;
+        let cart = [];
+
+        // Initial Vehicles Fleet Database
+        // Pricing Logic:
+        // - Minibus (سرافيس): Base Sale $10,000, Rent: $10/hr, $50/day, $200/wk, $600/mo, $1000/yr
+        // - Pullman (بولمانات): Base Sale $45,000, Rent +$20 on all rates: $15/hr, $70/day, $220/wk, $620/mo, $1020/yr
+        // - Tour/Travel Buses (باصات سفر وسياحة): Base Sale $85,000, Rent +$20 on Pullman: $20/hr, $90/day, $240/wk, $640/mo, $1040/yr
+        let vehicles = [
+            {
+                id: 'v1',
+                name: 'سرفيس تويوتا كوستر حديث',
+                category: 'sarafis',
+                categoryName: 'سرافيس',
+                capacity: 14,
+                stock: 8,
+                priceBuyUSD: 10000,
+                ratesUSD: { hourly: 10, daily: 50, weekly: 200, monthly: 600, yearly: 1000 },
+                image: 'imag/imag1.jpg',
+                desc: 'سرفيس تكييف ممتاز، مقاعد مريحة للنقل المحلي وخطوط المحافظات، محرك ديزل اقتصادي والقوة الاعتمادية.'
+            },
+            {
+                id: 'v2',
+                name: 'سرفيس هيونداي كاونتي',
+                category: 'sarafis',
+                categoryName: 'سرافيس',
+                capacity: 14,
+                stock: 5,
+                priceBuyUSD: 12500,
+                ratesUSD: { hourly: 10, daily: 50, weekly: 200, monthly: 600, yearly: 1000 },
+                image: ' imag2.jpg ',
+                desc: 'سرفيس 32 راكب، مثالي للرحلات القصيرة، نقل الموظفين بالشركات والمدارس والأفواج السياحية.'
+            },
+            {
+                id: 'v3',
+                name: 'بولمان مرسيدس ترافيجو سوبر',
+                category: 'pullman',
+                categoryName: 'بولمانات',
+                capacity: 43,
+                stock: 4,
+                priceBuyUSD: 45000,
+                ratesUSD: { hourly: 15, daily: 70, weekly: 220, monthly: 620, yearly: 1020 },
+                image: 'imag4.jpg',
+                desc: 'بولمان سفر دولي طويل، شاشات ترفيه خلفية، نظام تعليق مائي هادئ، شاحن لكل مقعد وشبكة إنترنت.'
+            },
+            {
+                id: 'v4',
+                name: 'بولمان مأن LION’S COACH',
+                category: 'pullman',
+                categoryName: 'بولمانات',
+                capacity: 43,
+                stock: 3,
+                priceBuyUSD: 52000,
+                ratesUSD: { hourly: 15, daily: 70, weekly: 220, monthly: 620, yearly: 1020 },
+                image: 'imag6.jpg',
+                desc: 'بولمان درجات فاخرة للرحلات الطويلة بين المحافظات والدول المجاورة، أقصى معايير الأمان والهدروليك.'
+            },
+            {
+                id: 'v5',
+                name: 'باص سياحة وسفر VIP كينغ لونغ VIP',
+                category: 'travel',
+                categoryName: 'باصات السفر والسياحة',
+                capacity: 54,
+                stock: 6,
+                priceBuyUSD: 85000,
+                ratesUSD: { hourly: 20, daily: 90, weekly: 240, monthly: 640, yearly: 1040 },
+                image: 'imag3.jpg',
+                desc: 'باص سياحي ملكي 32 راكب مقاعد جلد رجل أسبوعية مساج، ضيافة كاملة رحلات سياحية خاصة ورجال أعمال.'
+            },
+            {
+                id: 'v6',
+                name: 'باص سفر وسياحة نيوبلان سكايلينر VIP',
+                category: 'travel',
+                categoryName: 'باصات السفر والسياحة',
+                capacity: 54,
+                stock: 2,
+                priceBuyUSD: 98000,
+                ratesUSD: { hourly: 20, daily: 90, weekly: 240, monthly: 640, yearly: 1040 },
+                image: 'imag5.jpg',
+                desc: 'أرقى باص سياحي VIP للسفر والرحلات الفاخرة، طابقين مع صالون درفيست، طاقم خدمة ومتطلبات السفر الفاخر.'
+            }
+        ];
+
+        // Format Currency Helper
+        function formatSYP(valInUSD) {
+            const syp = Math.round(valInUSD * exchangeRateUSD);
+            return syp.toLocaleString('ar-SY') + ' ل.س';
+        }
+
+        function formatUSD(val) {
+            return '$' + Number(val).toLocaleString('en-US');
+        }
+
+        function renderVehicles() {
+            const grid = document.getElementById('vehicleGrid');
+            const emptyState = document.getElementById('emptyState');
+            const mode = document.getElementById('modeFilter').value;
+            const search = document.getElementById('searchInput').value.trim().toLowerCase();
+
+            let filtered = vehicles.filter(v => {
+                const matchCategory = (activeCategory === 'all' || v.category === activeCategory);
+                const matchSearch = v.name.toLowerCase().includes(search) || v.capacity.toString().includes(search) || v.desc.toLowerCase().includes(search);
+                return matchCategory && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            grid.innerHTML = filtered.map(v => {
+                const priceBuySYP = formatSYP(v.priceBuyUSD);
+                const priceDaySYP = formatSYP(v.ratesUSD.daily);
+
+                return `
+                <div class="glass-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between border border-slate-200">
+                    <div>
+                        <!-- Vehicle Image & Badge -->
+                        <div class="relative h-48 bg-slate-800 overflow-hidden group">
+                            <img src="${v.image}" alt="${v.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/0f172a/facc15?text=شركة+الأصيل+للحافلات'">
+                            <div class="absolute top-3 right-3 bg-slate-900/90 text-amber-400 font-bold text-xs px-2.5 py-1 rounded-lg backdrop-blur-md border border-amber-500/30 flex items-center gap-1">
+                                <i class="fa-solid fa-layer-group"></i> ${v.categoryName}
+                            </div>
+                            <div class="absolute bottom-3 left-3 bg-slate-900/90 text-slate-100 text-xs px-2.5 py-1 rounded-lg backdrop-blur-md border border-slate-700 flex items-center gap-1 font-semibold">
+                                <i class="fa-solid fa-users text-amber-400"></i> ${v.capacity} راكب
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-5 space-y-3">
+                            <h3 class="font-extrabold text-lg text-slate-900 leading-snug">${v.name}</h3>
+                            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${v.desc}</p>
+
+                            <!-- Dual Pricing Box -->
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5 text-xs">
+                                <div class="flex items-center justify-between font-bold text-slate-800">
+                                    <span class="text-slate-500 font-normal"><i class="fa-solid fa-cart-shopping ml-1"></i>سعر الشراء:</span>
+                                    <div class="text-left">
+                                        <span class="text-slate-900 text-sm block">${formatUSD(v.priceBuyUSD)}</span>
+                                        <span class="text-[11px] text-amber-700 font-semibold block">${priceBuySYP}</span>
+                                    </div>
+                                </div>
+                                <div class="pt-1.5 border-t border-slate-200 flex items-center justify-between font-bold">
+                                    <span class="text-slate-500 font-normal"><i class="fa-solid fa-clock ml-1"></i>الإيجار اليومي:</span>
+                                    <div class="text-left">
+                                        <span class="text-emerald-700 text-sm block">${formatUSD(v.ratesUSD.daily)} / يوم</span>
+                                        <span class="text-[11px] text-emerald-800 font-semibold block">${priceDaySYP}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="p-5 pt-0 flex gap-2">
+                        <button onclick="openVehicleModal('${v.id}')" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-md flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-circle-info text-amber-400"></i> تفاصيل الخيارات والسعر
+                        </button>
+                        <button onclick="quickAddToCart('${v.id}')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold p-2.5 rounded-xl text-xs transition shadow-md flex items-center justify-center" title="إضافة سريعة بالسلة">
+                            <i class="fa-solid fa-cart-plus text-base"></i>
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function filterCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById(`btn-cat-${cat}`);
+            if(activeBtn) {
+                activeBtn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+                activeBtn.classList.remove('text-slate-600');
+            }
+            applyFilters();
+        }
+
+        function applyFilters() {
+            renderVehicles();
+        }
+
+        function resetFilters() {
+            activeCategory = 'all';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('modeFilter').value = 'all';
+            filterCategory('all');
+        }
+
+        function openVehicleModal(id) {
+            const v = vehicles.find(item => item.id === id);
+            if(!v) return;
+
+            const modal = document.getElementById('vehicleModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="relative bg-slate-900 text-white p-6 rounded-t-2xl border-b border-slate-800">
+                    <button onclick="closeVehicleModal()" class="absolute left-4 top-4 text-slate-400 hover:text-white p-1">
+                        <i class="fa-solid fa-xmark text-2xl"></i>
+                    </button>
+                    <div class="inline-block bg-amber-500/20 text-amber-400 text-xs px-2.5 py-0.5 rounded-md font-bold mb-2 border border-amber-500/30">
+                        ${v.categoryName}
+                    </div>
+                    <h3 class="text-2xl font-extrabold">${v.name}</h3>
+                    <p class="text-xs text-slate-300 mt-1 flex items-center gap-2">
+                        <span><i class="fa-solid fa-users text-amber-400"></i> سعة ${v.capacity} راكب</span> •
+                        <span><i class="fa-solid fa-warehouse text-emerald-400"></i> متوفر بالمعرض: ${v.stock} حافلة</span>
+                    </p>
+                </div>
+
+                <div class="p-6 space-y-6 text-slate-800">
+                    <!-- Description -->
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-1"><i class="fa-solid fa-file-text text-amber-500 ml-1"></i> وصف المركبة ومميزاتها:</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200">${v.desc}</p>
+                    </div>
+
+                    <!-- Options Selector: Purchase vs Rental -->
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-900 text-sm"><i class="fa-solid fa-sliders text-amber-500 ml-1"></i> حدد خيار الشراء أو نوع الإيجار:</h4>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <!-- Purchase Card Option -->
+                            <div onclick="selectModalOption('${v.id}', 'buy')" id="opt-buy" class="modal-opt cursor-pointer p-4 rounded-xl border-2 border-slate-200 hover:border-amber-500 transition relative bg-white">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-bag-shopping text-amber-500 ml-1"></i> شراء الحافلة بالكامل</span>
+                                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">شراء مباشر</span>
+                                </div>
+                                <div class="text-left font-extrabold text-slate-900 text-lg">${formatUSD(v.priceBuyUSD)}</div>
+                                <div class="text-left text-xs text-amber-700 font-bold">${formatSYP(v.priceBuyUSD)}</div>
+                            </div>
+
+                            <!-- Rental Options Card -->
+                            <div class="p-4 rounded-xl border-2 border-slate-200 bg-slate-50 space-y-3">
+                                <span class="font-extrabold text-sm text-slate-900 block"><i class="fa-solid fa-key text-emerald-600 ml-1"></i> خيارات تأجير المركبة:</span>
+                                <div class="space-y-2 text-xs">
+                                    <label class="flex items-center justify-between cursor-pointer p-1.5 rounded hover:bg-slate-200">
+                                        <span class="flex items-center gap-1.5"><input type="radio" name="modalRentType" value="hourly" onchange="selectModalOption('${v.id}', 'rent', 'hourly')"> إيجار ساعي</span>
+                                        <span class="font-bold text-slate-900">${formatUSD(v.ratesUSD.hourly)}/ساعة (${formatSYP(v.ratesUSD.hourly)})</span>
+                                    </label>
+                                    <label class="flex items-center justify-between cursor-pointer p-1.5 rounded hover:bg-slate-200">
+                                        <span class="flex items-center gap-1.5"><input type="radio" name="modalRentType" value="daily" checked onchange="selectModalOption('${v.id}', 'rent', 'daily')"> إيجار يومي</span>
+                                        <span class="font-bold text-slate-900">${formatUSD(v.ratesUSD.daily)}/يوم (${formatSYP(v.ratesUSD.daily)})</span>
+                                    </label>
+                                    <label class="flex items-center justify-between cursor-pointer p-1.5 rounded hover:bg-slate-200">
+                                        <span class="flex items-center gap-1.5"><input type="radio" name="modalRentType" value="weekly" onchange="selectModalOption('${v.id}', 'rent', 'weekly')"> إيجار أسبوعي</span>
+                                        <span class="font-bold text-slate-900">${formatUSD(v.ratesUSD.weekly)}/أسبوع (${formatSYP(v.ratesUSD.weekly)})</span>
+                                    </label>
+                                    <label class="flex items-center justify-between cursor-pointer p-1.5 rounded hover:bg-slate-200">
+                                        <span class="flex items-center gap-1.5"><input type="radio" name="modalRentType" value="monthly" onchange="selectModalOption('${v.id}', 'rent', 'monthly')"> إيجار شهري</span>
+                                        <span class="font-bold text-slate-900">${formatUSD(v.ratesUSD.monthly)}/شهر (${formatSYP(v.ratesUSD.monthly)})</span>
+                                    </label>
+                                    <label class="flex items-center justify-between cursor-pointer p-1.5 rounded hover:bg-slate-200">
+                                        <span class="flex items-center gap-1.5"><input type="radio" name="modalRentType" value="yearly" onchange="selectModalOption('${v.id}', 'rent', 'yearly')"> إيجار سنوي</span>
+                                        <span class="font-bold text-slate-900">${formatUSD(v.ratesUSD.yearly)}/سنة (${formatSYP(v.ratesUSD.yearly)})</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quantity & Duration Config -->
+                    <div class="grid grid-cols-2 gap-4 bg-slate-100 p-4 rounded-xl">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">العدد المطلوبة (عدد الباصات):</label>
+                            <input type="number" id="modalQty" value="1" min="1" max="${v.stock}" class="w-full text-xs font-bold p-2 border rounded-lg outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">المدة (للتأجير فقط):</label>
+                            <input type="number" id="modalDuration" value="1" min="1" class="w-full text-xs font-bold p-2 border rounded-lg outline-none" placeholder="مثال: 3 أيام أو أشهر">
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <button onclick="addConfiguredToCart('${v.id}')" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3 rounded-xl shadow-lg transition text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus text-lg"></i> إضافة الخيار المحدد للـ سلة
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeVehicleModal() {
+            document.getElementById('vehicleModal').classList.add('hidden');
+        }
+
+        let selectedModalChoice = { mode: 'rent', rentalType: 'daily' };
+
+        function selectModalOption(id, mode, rentalType = 'daily') {
+            selectedModalChoice = { mode, rentalType };
+            const optBuy = document.getElementById('opt-buy');
+            if(optBuy) {
+                if(mode === 'buy') {
+                    optBuy.classList.add('border-amber-500', 'bg-amber-50/50');
+                } else {
+                    optBuy.classList.remove('border-amber-500', 'bg-amber-50/50');
+                }
+            }
+        }
+
+        function quickAddToCart(id) {
+            const v = vehicles.find(item => item.id === id);
+            if(!v) return;
+
+            // Default quick add: 1 Day rental
+            addToCart({
+                id: v.id,
+                name: v.name,
+                categoryName: v.categoryName,
+                capacity: v.capacity,
+                mode: 'rent',
+                modeLabel: 'إيجار يومي',
+                priceUSD: v.ratesUSD.daily,
+                qty: 1,
+                duration: 1
+            });
+            toggleCartDrawer(true);
+        }
+
+        function addConfiguredToCart(id) {
+            const v = vehicles.find(item => item.id === id);
+            if(!v) return;
+
+            const qty = parseInt(document.getElementById('modalQty').value) || 1;
+            const duration = parseInt(document.getElementById('modalDuration').value) || 1;
+
+            let priceUSD = 0;
+            let modeLabel = '';
+
+            if(selectedModalChoice.mode === 'buy') {
+                priceUSD = v.priceBuyUSD;
+                modeLabel = 'شراء كلي';
+            } else {
+                const rType = selectedModalChoice.rentalType;
+                priceUSD = v.ratesUSD[rType] * duration;
+                const labels = {
+                    hourly: `إيجار (${duration} ساعة)`,
+                    daily: `إيجار (${duration} يوم)`,
+                    weekly: `إيجار (${duration} أسبوع)`,
+                    monthly: `إيجار (${duration} شهر)`,
+                    yearly: `إيجار (${duration} سنة)`
+                };
+                modeLabel = labels[rType];
+            }
+
+            addToCart({
+                id: v.id,
+                name: v.name,
+                categoryName: v.categoryName,
+                capacity: v.capacity,
+                mode: selectedModalChoice.mode,
+                modeLabel: modeLabel,
+                priceUSD: priceUSD,
+                qty: qty,
+                duration: duration
+            });
+
+            closeVehicleModal();
+            toggleCartDrawer(true);
+        }
+
+        function addToCart(item) {
+            // Check if exact same config exists
+            const existingIndex = cart.findIndex(c => c.id === item.id && c.modeLabel === item.modeLabel);
+            if(existingIndex > -1) {
+                cart[existingIndex].qty += item.qty;
+            } else {
+                cart.push(item);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cartCountBadge');
+            const container = document.getElementById('cartItemsContainer');
+            const totalUSDContainer = document.getElementById('cartTotalUSD');
+            const totalSYPContainer = document.getElementById('cartTotalSYP');
+
+            const totalItemsCount = cart.reduce((acc, cur) => acc + cur.qty, 0);
+            badge.innerText = totalItemsCount;
+
+            if(cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-slate-400 space-y-2">
+                        <i class="fa-solid fa-cart-shopping text-4xl mb-2 text-slate-300"></i>
+                        <p class="font-bold text-slate-600">سلة الطلبات فارغة حالياً</p>
+                        <p class="text-xs">قم بتصفح الحافلات والسرافيس وأضف احتياجك فوراً</p>
+                    </div>
+                `;
+                totalUSDContainer.innerText = '$0';
+                totalSYPContainer.innerText = '0 ل.س';
+                return;
+            }
+
+            let grandTotalUSD = 0;
+
+            container.innerHTML = cart.map((item, idx) => {
+                const lineTotalUSD = item.priceUSD * item.qty;
+                grandTotalUSD += lineTotalUSD;
+
+                return `
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2 relative">
+                        <button onclick="removeFromCart(${idx})" class="absolute top-2 left-2 text-rose-500 hover:text-rose-700 text-xs p-1">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                        <div class="pr-1">
+                            <h5 class="font-bold text-xs text-slate-900">${item.name}</h5>
+                            <span class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-semibold inline-block my-1">
+                                ${item.categoryName} • سعة ${item.capacity} راكب
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-200">
+                            <span class="text-slate-600">${item.modeLabel} (العدد: ${item.qty})</span>
+                            <div class="text-left font-bold">
+                                <span class="text-slate-900 block">${formatUSD(lineTotalUSD)}</span>
+                                <span class="text-[10px] text-amber-700 block">${formatSYP(lineTotalUSD)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalUSDContainer.innerText = formatUSD(grandTotalUSD);
+            totalSYPContainer.innerText = formatSYP(grandTotalUSD);
+        }
+
+        function toggleCartDrawer(forceOpen = false) {
+            const drawer = document.getElementById('cartDrawer');
+            if(forceOpen) {
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.toggle('hidden');
+            }
+        }
+
+        function submitOrderToWhatsApp() {
+            if(cart.length === 0) {
+                alert('سلة الطلبات فارغة! يرجى إضافة مركبات أولاً.');
+                return;
+            }
+
+            const custName = document.getElementById('custName').value.trim() || 'عميل محترم';
+            const custPhone = document.getElementById('custPhone').value.trim() || 'غير محدد';
+            const custNotes = document.getElementById('custNotes').value.trim() || 'لا يوجد ملاحظات إضافية';
+
+            let totalUSD = 0;
+            let itemsDetailsText = '';
+
+            cart.forEach((item, index) => {
+                const lineUSD = item.priceUSD * item.qty;
+                const lineSYP = formatSYP(lineUSD);
+                totalUSD += lineUSD;
+
+                itemsDetailsText += `
+*${index + 1}. ${item.name}*
+   - الفئة: ${item.categoryName}
+   - سعة الركاب: ${item.capacity} راكب
+   - نوع الخيار: ${item.modeLabel}
+   - الكمية: ${item.qty} حافلة
+   - التكلفة: ${formatUSD(lineUSD)} (${lineSYP})
+------------------------------`;
+            });
+
+            const grandSYP = formatSYP(totalUSD);
+
+            // Construct exact formatted request required by user prompt
+            const message = `*طلب جديد من موقع شركة الأصيل للباصات والسرافيس*
+🏢 *اسم الشركة:* شركة الأصيل لنقل الركاب والسياحة والسرافيس
+----------------------------------------------
+👤 *بيانات العميل:*
+- الاسم: ${custName}
+- رقم الهاتف: ${custPhone}
+- ملاحظات الطلب: ${custNotes}
+
+🚌 *تفاصيل الطلبيات المركبات:*
+${itemsDetailsText}
+
+💰 *الإجمالي النهائي للطلب:*
+- بالدولار الأمريكي: ${formatUSD(totalUSD)}
+- بالليرة السورية: ${grandSYP}
+(سعر الصرف المعتمد: 1$ = ${exchangeRateUSD.toLocaleString('ar-SY')} ل.س)
+----------------------------------------------
+الرجاء تأكيد الحجز وإرسال تفاصيل العقد والتسليم.`;
+
+            const encodedMsg = encodeURIComponent(message);
+            const targetPhone = "963982657714"; // Direct target phone required by prompt
+            const waUrl = `https://wa.me/${targetPhone}?text=${encodedMsg}`;
+
+            window.open(waUrl, '_blank');
+        }
+
+        function openAdminModal() {
+            document.getElementById('adminModal').classList.remove('hidden');
+            if(isAdminLoggedIn) {
+                document.getElementById('adminLoginSection').classList.add('hidden');
+                document.getElementById('adminDashboardSection').classList.remove('hidden');
+                renderAdminDashboard();
+            } else {
+                document.getElementById('adminLoginSection').classList.remove('hidden');
+                document.getElementById('adminDashboardSection').classList.add('hidden');
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('adminUser').value.trim();
+            const p = document.getElementById('adminPass').value.trim();
+            const err = document.getElementById('loginError');
+
+            // Credentials specified in prompt: user 0982657714, pass admin123
+            if(u === '0982657714' && p === 'admin123') {
+                isAdminLoggedIn = true;
+                err.classList.add('hidden');
+                document.getElementById('adminLoginSection').classList.add('hidden');
+                document.getElementById('adminDashboardSection').classList.remove('hidden');
+                renderAdminDashboard();
+            } else {
+                err.classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('adminDashboardSection').classList.add('hidden');
+            document.getElementById('adminLoginSection').classList.remove('hidden');
+        }
+
+        function renderAdminDashboard() {
+            document.getElementById('statTotalVehicles').innerText = vehicles.length;
+            document.getElementById('exchangeRateInput').value = exchangeRateUSD;
+
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = vehicles.map(v => `
+                <tr class="hover:bg-slate-800/50 transition">
+                    <td class="p-2.5 font-bold text-white">${v.name}</td>
+                    <td class="p-2.5">${v.categoryName}</td>
+                    <td class="p-2.5">${v.capacity} راكب</td>
+                    <td class="p-2.5 text-amber-400 font-mono">${formatUSD(v.priceBuyUSD)}</td>
+                    <td class="p-2.5 text-emerald-400 font-mono">${formatUSD(v.ratesUSD.daily)}</td>
+                    <td class="p-2.5 font-bold">${v.stock}</td>
+                    <td class="p-2.5 text-center">
+                        <button onclick="deleteVehicle('${v.id}')" class="text-rose-400 hover:text-rose-300 p-1 font-bold" title="حذف المركبة">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateExchangeRate() {
+            const newRate = parseInt(document.getElementById('exchangeRateInput').value) || 13500;
+            exchangeRateUSD = newRate;
+
+            document.getElementById('headerExchangeRate').innerText = newRate.toLocaleString('ar-SY');
+            document.getElementById('cartRateDisplay').innerText = newRate.toLocaleString('ar-SY');
+
+            renderVehicles();
+            updateCartUI();
+            alert('تم إحداث تغيير سعر الصرف بنجاح!');
+        }
+
+        function handleAddNewVehicle(e) {
+            e.preventDefault();
+            const name = document.getElementById('newVehName').value.trim();
+            const category = document.getElementById('newVehCategory').value;
+            const capacity = parseInt(document.getElementById('newVehCapacity').value) || 20;
+            const priceBuyUSD = parseInt(document.getElementById('newVehPriceBuyUSD').value || document.getElementById('newVehPriceBuy').value) || 10000;
+            const stock = parseInt(document.getElementById('newVehStock').value) || 5;
+            const customImg = document.getElementById('newVehImg').value.trim();
+
+            const catNames = {
+                sarafis: 'سرافيس',
+                pullman: 'بولمانات',
+                travel: 'باصات السفر والسياحة'
+            };
+
+            // Calculate auto rental rates based on prompt formula:
+            // Sarafis base: $10 hr, $50 day, $200 wk, $600 mo, $1000 yr
+            // Pullman: +20
+            // Travel: +20 on Pullman
+            let rates = { hourly: 10, daily: 50, weekly: 200, monthly: 600, yearly: 1000 };
+            if(category === 'pullman') {
+                rates = { hourly: 15, daily: 70, weekly: 220, monthly: 620, yearly: 1020 };
+            } else if(category === 'travel') {
+                rates = { hourly: 20, daily: 90, weekly: 240, monthly: 640, yearly: 1040 };
+            }
+
+            const newVeh = {
+                id: 'v_' + Date.now(),
+                name,
+                category,
+                categoryName: catNames[category],
+                capacity,
+                stock,
+                priceBuyUSD,
+                ratesUSD: rates,
+                image: customImg || 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
+                desc: `حافلة ذات سعة ${capacity} راكب، جودة ممتازة متوفرة في معرض شركة الأصيل للتأجير والشراء المباشر.`
+            };
+
+            vehicles.unshift(newVeh);
+            renderVehicles();
+            renderAdminDashboard();
+
+            // Reset Form
+            e.target.reset();
+            alert('تمت إضافة المركبة بنجاح إلى الأسطول!');
+        }
+
+        function deleteVehicle(id) {
+            if(confirm('هل أنت تأكد من حذف هذه المركبة من الأسطول؟')) {
+                vehicles = vehicles.filter(v => v.id !== id);
+                renderVehicles();
+                renderAdminDashboard();
+            }
+        }
+
+        window.onload = function() {
+            renderVehicles();
+            updateCartUI();
+        };
+    </script>
+</body>
+</html>
